@@ -1,234 +1,112 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio | Marcelo Santos - Desenvolvedor Full Stack</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf9ff">
+<meta name="description" content="Marcelo Araújo — desenvolvedor Full Stack. Aplicações web, APIs e sistemas de gestão.">
+<title>Marcelo Araújo — Desenvolvedor Full Stack</title>
+<script>try{if(localStorage.getItem("marcelo-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/script.js" defer></script>
 </head>
-
 <body>
-    <header class="topo-main">
-        <nav class="menu">
-            <input type="checkbox" class="menu-faketrigger">
-
-            <div class="menu-lines">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <ul class="menu-list">
-                <li><a href="#sobre">SOBRE MIM</a></li>
-                <li><a href="#habilidades">HABILIDADES</a></li>
-                <li><a href="#projetos">PROJETOS</a></li>
-                <li><a href="#contatos">CONTATOS</a></li>
-            </ul>
-        </nav>
-
-        <div class="topoTitle">
-            <h2>Portfólio</h2>
-        </div>
-
-        <div class="spacer"></div>
-    </header>
-    <main class="main-content">
-        <section class="sobremim">
-            <div class="imageSobreMim">
-                <div>
-                    <img src="images/perfilPhoto.png" alt="Marcelo Araújo"">
-                </div>
-            </div>
-            <div class=" sobre" id="sobre">
-                    <h2 class="digitando-1">Olá, sou o
-                    <h2 class="nome digitando-2">Marcelo Araújo</h2>
-                    <p class="digitando-3">Desenvolvedor Fullstack / Fullstack Developer</p>
-                    <div class="buttons">
-                        <a href="assets/Curriculo - Marcelo.pdf">Download Curriculo</a>
-                        <a href="mailto:marceloaaraujosantos@gmail.com" class="contactButton">Entrar em contato</a>
-                    </div>
-                </div>
-        </section>
-        <section class="sobremimdois">
-            <h2>Sobre mim</h2>
-            <p>Olá! Meu nome é Marcelo, sou um desenvolvedor apaixonado por tecnologia e movido pela evolução constante.
-                Desde cedo me encantei com o poder da programação e, desde então, sigo construindo minha carreira com
-                dedicação, curiosidade e foco no crescimento. Tenho experiência e foco em desenvolvimento Web/Full
-                Stack. Gosto de transformar ideias em aplicações reais, criando códigos limpos, funcionais e eficientes.
-                Estou sempre aprendendo novas tecnologias e buscando evoluir como profissional, um commit por vez.</p>
-
-
-        </section>
-        <section class="habilidades" id="habilidades">
-            <h2>Habilidades</h2>
-
-            <div class="skills-container">
-                <div class="skill-card">
-                    <i class="devicon-html5-plain"></i>
-                    <h3>HTML5</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="devicon-css3-plain"></i>
-                    <h3>CSS3</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="devicon-javascript-plain"></i>
-                    <h3>JavaScript</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="devicon-react-original"></i>
-                    <h3>React</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="devicon-nodejs-plain"></i>
-                    <h3>Node.js</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="devicon-git-plain"></i>
-                    <h3>Git</h3>
-                </div>
-            </div>
-        </section>
-        <section class="projetos" id="projetos">
-            <h2>Projetos Recentes</h2>
-
-            <div class="projetos-container">
-
-                <div class="projeto-card">
-                    <div class="projeto-img">
-                        <img src="images/print_projeto1.png" alt="Capa do Projeto Portfólio">
-                    </div>
-                    <div class="projeto-info">
-                        <h3>Portfólio Pessoal</h3>
-                        <p>Desenvolvimento de uma interface web responsiva para apresentação profissional. O foco foi a
-                            utilização de CSS puro (sem frameworks) para garantir leveza e customização total,
-                            utilizando variáveis CSS e estruturação semântica.</p>
-                        <div class="projeto-techs">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JAVASCRIPT</span>
-                        </div>
-                        <div class="projeto-links">
-                            <a href="https://github.com/mascellow/meu_portfolio" target="_blank">Ver Código</a>
-                            <a href="#" target="_blank">Ver Projeto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="projeto-card dunamis">
-                    <div class="projeto-img">
-                        <img src="images/print_projeto2.png" alt="cado DUNAMIS TEAM">
-                    </div>
-                    <div class="projeto-info">
-                        <h3>Dunamis Team</h3>
-                        <p>Site desenvolvido para a Dunamis Team, apresentando informações sobre a academia,
-                            modalidades, professores e horários de treino. O projeto foi criado com foco em uma
-                            navegação simples, identidade visual consistente e carregamento rápido, oferecendo aos
-                            visitantes uma experiência clara e profissional ao conhecer a equipe e seus serviços.</p>
-                        <div class="projeto-techs">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JAVASCRIPT</span>
-                        </div>
-                        <div class="projeto-links">
-                            <a href="https://github.com/mascellow/projeto-DunamisTeam" target="_blank">Ver Código</a>
-                            <a href="https://ctdunamis.com.br/" target="_blank">Ver Projeto</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="projeto-card tion">
-                    <div class="projeto-img">
-                        <img src="images/print_projeto3.png" alt="TiON">
-                    </div>
-                    <div class="projeto-info">
-                        <h3>TiON | Helpdesk e Gestão de Ativos de T.I.</h3>
-                        <p>TiON é um sistema de Helpdesk desenvolvido para organizar chamados de T.I., padronizar
-                            atendimentos e melhorar o controle de equipamentos. O sistema foi apresentando por mim e
-                            minha equipe como projeto de TCC do SENAI.</p>
-                        <div class="projeto-techs">
-                            <span>REACT</span>
-                            <span>AXIOS</span>
-                            <span>CONTEXT API</span>
-                            <span>NODE.JS</span>
-                        </div>
-                        <div class="projeto-links">
-                            <a href="https://github.com/mascellow/projeto-TiON" target="_blank">Ver Código</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="contatos" id="contatos">
-            <h2>Vamos conversar?</h2>
-            <p>Estou disponível para novos projetos e oportunidades. Entre em contato!</p>
-
-            <div class="contatos-container">
-
-                <a href="https://www.linkedin.com/in/marcelo-araújo-262745386" target="_blank" class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </div>
-                    <div class="info-box">
-                        <h3>LinkedIn</h3>
-                        <span>Conectar</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/mascellow" target="_blank" class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-brands fa-github"></i>
-                    </div>
-                    <div class="info-box">
-                        <h3>GitHub</h3>
-                        <span>Ver Repositórios</span>
-                    </div>
-                </a>
-
-                <a href="mailto:seuemail@exemplo.com" class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-regular fa-envelope"></i>
-                    </div>
-                    <div class="info-box">
-                        <h3>E-mail</h3>
-                        <span>marceloaaraujosantos@gmail.com</span>
-                    </div>
-                </a>
-
-                <a href="https://wa.me/5571986059930" target="_blank" class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                    <div class="info-box">
-                        <h3>WhatsApp</h3>
-                        <span>Falar agora</span>
-                    </div>
-                </a>
-
-                <a href="https://instagram.com/mascellow" target="_blank" class="contact-card">
-                    <div class="icon-box">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <div class="info-box">
-                        <h3>Instagram</h3>
-                        <span>Seguir</span>
-                    </div>
-                </a>
-
-            </div>
-        </section>
-    </main>
-
-    <script src="js/script.js"></script>
-
-</body>
-
-</html>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="topbar">
+ <div class="nav-shell">
+  <a class="brand" href="#inicio" aria-label="Marcelo, início"><span class="brand-icon"><b>M</b><span>.</span></span><span>marcelo<span class="accent">.dev</span></span></a>
+  <nav id="navigation" aria-label="Menu principal"><a href="#inicio" class="nav-link active">Início</a><a href="#projetos" class="nav-link">Projetos</a><a href="#lab" class="nav-link">Dev Lab</a><a href="#sobre" class="nav-link">Sobre mim</a><a href="#contato" class="nav-link">Contato</a></nav>
+  <div class="nav-actions"><button class="command-button" id="open-command" aria-label="Abrir menu de comandos"><span class="search-mark">⌕</span><span class="command-label">Comandos</span><kbd>Ctrl K</kbd></button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">◐</span></button><button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation">☰</button></div>
+ </div>
+</header>
+<main id="main">
+ <section id="inicio" class="hero shell">
+   <div class="hero-content">
+    <div class="availability"><span class="status-dot"></span> Disponível para oportunidades</div>
+    <p class="eyebrow mono">OLÁ, EU SOU MARCELO ARAÚJO</p>
+    <h1>Código para<br>o <em>mundo real.</em></h1>
+    <p class="hero-role"><span>Desenvolvedor Full Stack</span><span class="slash">/</span> Salvador, BA</p>
+    <p class="hero-description">Construo aplicações web, APIs e sistemas que simplificam processos e resolvem problemas de verdade. Da interface ao banco de dados.</p>
+    <div class="hero-buttons"><a class="button primary" href="#projetos">Explorar projetos</a><a class="button secondary" href="assets/Curriculo%20-%20Marcelo.pdf" target="_blank" rel="noopener">Currículo</a></div>
+    <div class="link-row"><a href="https://github.com/mascellow" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/marcelo-ara%C3%BAjo-262745386" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:marceloaaraujosantos@gmail.com">E-mail</a></div>
+   </div>
+   <div class="hero-visual">
+    <div class="window-title"><div class="window-dots"><span></span><span></span><span></span></div><span>profile.ts</span><span>TS</span></div>
+    <div class="portrait-panel"><img src="images/perfilPhoto.png" alt="Retrato de Marcelo Araújo" width="500" height="500"><div class="portrait-grid"></div><div class="portrait-caption"><span class="mono">const developer =</span><strong>"Marcelo Araújo"<span class="accent">;</span></strong><span>FULL STACK DEVELOPER</span></div></div>
+    <div class="code-status"><span>Perfil profissional</span><span>UTF-8</span><span>profile.ts</span></div>
+   </div>
+   <div class="hero-footer"><div class="tech-strip"><span class="mono muted">STACK PRINCIPAL</span><span>React</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>MySQL</span></div><a class="terminal-shortcut" href="#terminal"><span class="shortcut-icon" aria-hidden="true">&gt;_</span><span><b>Abrir terminal</b><small>Experimente os comandos</small></span></a></div>
+ </section>
+ <section id="projetos" class="section shell">
+   <div class="section-head"><div><span class="section-label mono"><span class="accent">~/</span> projetos</span><h2>O que já construí<span class="accent">.</span></h2><p>Soluções que conectam código, experiência e necessidades reais.</p></div><div class="filters" role="group" aria-label="Filtrar projetos"><button data-filter="all" class="filter active" aria-pressed="true">Todos</button><button data-filter="system" class="filter" aria-pressed="false">Sistemas</button><button data-filter="web" class="filter" aria-pressed="false">Web</button></div></div>
+   <div class="project-grid">
+    <article class="project featured" data-category="system" id="project-tion">
+     <div class="project-image tion-image"><div class="project-image-top"><span class="window-mini"><i></i><i></i><i></i></span><span>tion / helpdesk</span></div><img src="images/print_projeto3.png" alt="Tela de login do sistema TiON" loading="lazy" width="1904" height="906"><div class="project-image-bottom">HELPDESK & GESTÃO DE ATIVOS</div></div>
+     <div class="project-copy"><div class="project-meta"><span class="type-tag">SISTEMA WEB</span><span class="muted mono">TCC · SENAI</span></div><h3>TiON</h3><p>Helpdesk e gestão de ativos de T.I. para organizar chamados, padronizar atendimentos e melhorar o controle de equipamentos.</p><div class="tags"><span>React</span><span>Node.js</span><span>MySQL</span><span>REST API</span></div><div class="project-actions"><button class="text-button" data-detail="tion">Conheça o projeto</button><a class="code-link" href="https://github.com/mascellow/projeto-TiON" rel="noopener" target="_blank">Ver código</a></div></div>
+    </article>
+    <article class="project" data-category="system" id="project-bookletter">
+     <div class="project-image showcase-image showcase-book"><div class="project-image-top"><span class="window-mini"><i></i><i></i><i></i></span><span>bookletter / biblioteca digital</span></div><div class="showcase-stage"><img src="assets/bookletter-preview.webp" width="1500" height="750" alt="Prévia demonstrativa do Bookletter, biblioteca digital e acompanhamento de leitura" loading="lazy"></div><span class="showcase-caption">Prévia ilustrativa · dados de demonstração</span></div>
+     <div class="project-copy"><div class="project-meta"><span class="type-tag">APLICAÇÃO WEB</span><span class="muted mono">EM DESENVOLVIMENTO</span></div><h3>Bookletter</h3><p>Uma biblioteca pessoal digital para acompanhar leituras, registrar avaliações e manter um diário literário.</p><div class="tags"><span>React</span><span>Python</span><span>FastAPI</span></div><div class="project-actions"><button class="text-button" data-detail="bookletter">Conheça o projeto</button><span class="private-label">Repositório privado</span></div></div>
+    </article>
+    <article class="project" data-category="system" id="project-viamix">
+     <div class="project-image showcase-image showcase-flow"><div class="project-image-top"><span class="window-mini"><i></i><i></i><i></i></span><span>viamix flow / painel de filas</span></div><div class="showcase-stage"><img src="assets/viamix-flow-preview.webp" width="1500" height="543" alt="Captura real do painel do Viamix Flow, com indicadores e filas de descarga e retirada" loading="lazy"></div><span class="showcase-caption">Captura real · dados de clientes omitidos</span></div>
+     <div class="project-copy"><div class="project-meta"><span class="type-tag">GESTÃO OPERACIONAL</span><span class="muted mono">PROJETO INTERNO</span></div><h3>Viamix Flow</h3><p>Organização de filas de descarga e retirada, com registro de atendimento, documentos e impressão de fichas.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div><div class="project-actions"><button class="text-button" data-detail="viamix">Conheça o projeto</button><span class="private-label">Sem código público</span></div></div>
+    </article>
+    <article class="project" data-category="web" id="project-dunamis">
+     <div class="project-image dunamis-image"><div class="project-image-top"><span class="window-mini"><i></i><i></i><i></i></span><span>dunamis / website</span></div><img src="images/print_projeto2.png" alt="Captura do site institucional da Dunamis Team" width="1853" height="907" loading="lazy"></div>
+     <div class="project-copy"><div class="project-meta"><span class="type-tag">SITE INSTITUCIONAL</span></div><h3>Dunamis Team</h3><p>Site da academia com apresentação das modalidades, horários e informações para novos alunos.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-actions"><button class="text-button" data-detail="dunamis">Conheça o projeto</button><a href="https://ctdunamis.com.br/" class="code-link" target="_blank" rel="noopener">Visitar site</a></div></div>
+    </article>
+   </div>
+ </section>
+ <section class="section shell lab-section" id="lab">
+ <div class="section-head lab-section-head"><div><span class="section-label mono"><span class="accent">~/</span> dev-lab</span><h2>Por dentro do código<span class="accent">.</span></h2><p>Explore a arquitetura dos meus sistemas, da interação com o usuário ao armazenamento dos dados.</p></div><a href="#terminal" class="devlab-shortcut mono"><span aria-hidden="true">&gt;_</span> Explorar pelo terminal</a></div>
+ <div class="lab-workspace">
+  <aside class="lab-sidebar" aria-label="Projetos no laboratório">
+   <div class="lab-sidebar-head"><span class="lab-folder">⌘</span><div><strong>Dev Lab</strong><small>Selecione um projeto</small></div></div>
+   <div class="lab-projects" role="group" aria-label="Selecionar projeto">
+    <button class="lab-project active" data-lab-project="tion" aria-pressed="true"><span class="lab-project-letter t">T</span><span><b>TiON</b><small>Helpdesk</small></span><span class="lab-selected" aria-hidden="true">●</span></button>
+    <button class="lab-project" data-lab-project="bookletter" aria-pressed="false"><span class="lab-project-letter b">B</span><span><b>Bookletter</b><small>Biblioteca digital</small></span><span class="lab-selected" aria-hidden="true">●</span></button>
+    <button class="lab-project" data-lab-project="viamix" aria-pressed="false"><span class="lab-project-letter v">V</span><span><b>Viamix Flow</b><small>Gestão de filas</small></span><span class="lab-selected" aria-hidden="true">●</span></button>
+   </div>
+   <div class="lab-note"><span class="mono">WORKSPACE</span><p>Um mapa técnico simplificado dos sistemas apresentados no portfólio.</p></div>
+  </aside>
+  <div class="lab-main">
+   <div class="lab-toolbar"><div><span id="lab-project-name" class="lab-project-name">TiON</span><span class="lab-divider"> / </span><span class="lab-file">architecture</span></div><span class="lab-toolbar-tag">Arquitetura interativa</span></div>
+   <div class="lab-canvas">
+    <div class="lab-canvas-header"><div><h3 id="lab-title">Fluxo de um chamado</h3><p id="lab-subtitle">Interface, regras de negócio e banco de dados conectados.</p></div><span class="lab-caption mono">Visão simplificada</span></div>
+    <div class="lab-flow" role="group" aria-label="Camadas da arquitetura">
+      <button class="lab-node active" data-lab-node="0" aria-pressed="true"><span class="node-icon" aria-hidden="true">▣</span><small>Interface</small><strong id="lab-node-0">React</strong><span id="lab-node-role-0" class="node-role">Experiência do usuário</span></button>
+      <div class="lab-wire" aria-hidden="true"><span></span><i></i></div>
+      <button class="lab-node" data-lab-node="1" aria-pressed="false"><span class="node-icon" aria-hidden="true">&lt;/&gt;</span><small>Backend</small><strong id="lab-node-1">Node.js</strong><span id="lab-node-role-1" class="node-role">Regras e APIs</span></button>
+      <div class="lab-wire" aria-hidden="true"><span></span><i></i></div>
+      <button class="lab-node" data-lab-node="2" aria-pressed="false"><span class="node-icon database-icon" aria-hidden="true"></span><small>Dados</small><strong id="lab-node-2">MySQL</strong><span id="lab-node-role-2" class="node-role">Persistência</span></button>
+    </div>
+    <div class="lab-inspector" id="lab-inspector" aria-live="polite">
+     <div class="inspector-content"><span class="inspector-label mono">CAMADA SELECIONADA</span><h4 id="lab-layer-title">Interface · React</h4><p id="lab-layer-text">Telas de abertura, acompanhamento e gerenciamento de chamados, com navegação por perfil de usuário.</p><div id="lab-layer-tags" class="tags"><span>React</span><span>React Router</span><span>Axios</span></div></div>
+     <div class="inspector-code"><div class="inspector-code-label"><span class="window-dots"><span></span><span></span><span></span></span><span id="lab-code-label">Estrutura do projeto</span></div><pre id="lab-code">meu-frontend/
+  src/
+    components/
+    contexts/
+    App.js</pre></div>
+    </div>
+    <div class="lab-bottom"><span class="muted mono">Explore as camadas para entender o papel de cada tecnologia.</span><button class="text-button" id="lab-details">Ver detalhes do projeto</button></div>
+   </div>
+  </div>
+ </div>
+ </section>
+ <section id="sobre" class="section shell about-section">
+  <div class="section-head"><div><span class="section-label mono"><span class="accent">~/</span> sobre</span><h2>Mais que escrever código<span class="accent">.</span></h2></div></div>
+  <div class="about-grid"><div class="about-text"><p class="lead">Sou Marcelo Araújo, desenvolvedor Full Stack formado em Desenvolvimento de Sistemas pelo SENAI.</p><p>Gosto de entender como as coisas funcionam e transformar necessidades em sistemas úteis. Minha experiência inclui desenvolvimento de sites, APIs, sistemas de gestão e aplicações web.</p><p>Trabalho pensando na experiência de quem vai usar o software, na organização do código e na evolução do projeto.</p><div class="education"><span class="education-icon">↳</span><div><strong>Técnico em Desenvolvimento de Sistemas</strong><span>SENAI · formação concluída em 2025</span></div></div></div>
+   <div class="stack-panel"><div class="window-title"><div class="window-dots"><span></span><span></span><span></span></div><span>stack.json</span><span>{ }</span></div><div class="stack-body"><div class="stack-group"><span class="stack-key">"frontend":</span><div class="stack-values"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></div></div><div class="stack-group"><span class="stack-key">"backend":</span><div class="stack-values"><span>Node.js</span><span>Python</span><span>FastAPI</span><span>PHP</span></div></div><div class="stack-group"><span class="stack-key">"database":</span><div class="stack-values"><span>MySQL</span><span>SQLite</span></div></div><div class="stack-group"><span class="stack-key">"tools":</span><div class="stack-values"><span>Git</span><span>GitHub</span><span>Vite</span><span>REST API</span></div></div></div></div>
+  </div>
+ </section>
+ <section class="section shell terminal-section" id="terminal">
+  <div class="terminal-intro"><span class="section-label mono"><span class="accent">~/</span> terminal</span><h2>Experimente o meu portfólio.</h2><p>Explore meu perfil como quem navega por um projeto. Digite um comando ou selecione uma das opções.</p><div class="command-chips"><button data-command="help">help</button><button data-command="whoami">whoami</button><button data-command="projects">projects</button><button data-command="stack">stack</button><button data-command="contact">contact</button><button data-command="lab">lab</button><button data-command="open tion">open tion</button></div></div>
+  <div class="terminal"><div class="window-title"><div class="window-dots"><span></span><span></span><span></span></div><span>marcelo@portfolio:~</span><button id="clear-terminal" aria-label="Limpar terminal">Limpar</button></div><div class="terminal-body" id="terminal-output" role="log" aria-live="polite"><p><span class="prompt">$</span> welcome</p><p class="terminal-result">Bem-vindo ao meu workspace.<br>Digite <span class="accent">help</span> para ver os comandos disponíveis.<br><span class="terminal-tip">Dica: use <b>open tion</b> para abrir um projeto.</span></p></div><form id="terminal-form" class="terminal-form"><label for="terminal-input">marcelo@dev <span>~ $</span></label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="digite um comando..." aria-label="Comando do terminal"><button type="submit" aria-label="Executar comando">↵</button></form></div>
+ </section>
+ <section id="contato" class="contact shell"><div class="contact-main"><span class="section-label mono"><span class="accent">~/</span> contato</span><h2>Vamos construir<br>algo <em>juntos?</em></h2><p>Disponível para oportunidades em desenvolvimento e novos projetos.</p><div class="hero-buttons"><a href="mailto:marceloaaraujosantos@gmail.com" class="button primary">Enviar e-mail</a><a href="https://wa.me/5571986059930" target="_blank" rel="noopener" class="button secondary">WhatsApp</a></div></div><div class="contact-links"><a href="https://github.com/mascellow" target="_blank" rel="noopener"><span><b>GitHub</b><small>@mascellow</small></span></a><a href="https://www.linkedin.com/in/marcelo-ara%C3%BAjo-262745386" target="_blank" rel="noopener"><span><b>LinkedIn</b><small>Marcelo Araújo</small></span></a><a href="assets/Curriculo%20-%20Marcelo.pdf" target="_blank" rel="noopener"><span><b>Currículo</b><small>PDF</small></span></a></div></section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="#inicio"><span class="brand-icon"><b>M</b><span>.</span></span><span>marcelo<span class="accent">.dev</span></span></a><span>Marcelo Araújo · Salvador, BA</span><button id="footer-command" class="footer-command">Abrir comandos <kbd>Ctrl K</kbd></button></div></footer>
+<dialog id="project-dialog" class="dialog"><div class="dialog-head"><span class="mono accent">~/ projetos</span><button class="close" data-close="project-dialog" aria-label="Fechar detalhes">×</button></div><div id="project-detail"></div></dialog>
+<dialog id="command-dialog" class="dialog command-dialog"><div class="dialog-head"><span class="mono accent">Pesquisar no portfólio</span><button class="close" data-close="command-dialog" aria-label="Fechar comandos">×</button></div><input id="command-search" class="command-search" type="search" placeholder="Buscar seção ou projeto..." aria-label="Pesquisar comandos"><div id="command-list" class="command-list"></div><p class="command-hint"><kbd>Esc</kbd> para fechar</p></dialog>
+</body></html>

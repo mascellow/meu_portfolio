@@ -1,46 +1,50 @@
+const details = {
+ tion:{name:'TiON',subtitle:'Helpdesk e gestão de ativos de T.I.',description:'Projeto de conclusão de curso desenvolvido em equipe no SENAI. O TiON foi criado para centralizar chamados de suporte e organizar o controle de equipamentos.',features:['Cadastro e organização de chamados de T.I.','Gestão de ativos e equipamentos.','Interface web integrada a uma API.'],stack:['React','Node.js','MySQL','Axios','Context API'],links:[['Ver repositório','https://github.com/mascellow/projeto-TiON']]},
+ bookletter:{name:'Bookletter',subtitle:'Biblioteca pessoal e diário de leituras',description:'Aplicação em desenvolvimento para registrar livros, acompanhar o status de leitura, atribuir avaliações e guardar reflexões literárias.',features:['Biblioteca pessoal e organização por status.','Avaliações e diário de leitura.','Compartilhamento de cards de leitura em desenvolvimento.'],stack:['React','Vite','Python','FastAPI'],links:[]},
+ viamix:{name:'Viamix Flow',subtitle:'Sistema de gestão de filas',description:'Projeto desenvolvido para organizar o fluxo de descarga e retirada de mercadorias em uma operação logística. A imagem do card é um conceito visual com dados fictícios, não uma captura do sistema real.',features:['Filas independentes de descarga e retirada.','Registro de informações de atendimento.','Emissão de fichas e controle de posição na fila.'],stack:['Python','FastAPI','SQLite'],links:[]},
+ dunamis:{name:'Dunamis Team',subtitle:'Site institucional de academia',description:'Projeto web para apresentar a academia Dunamis Team, suas modalidades, equipe, horários e canais de contato.',features:['Informações sobre as modalidades e a equipe.','Navegação responsiva.','Contato e direcionamento de novos alunos.'],stack:['HTML','CSS','JavaScript'],links:[['Visitar site','https://ctdunamis.com.br/']]}
+};
+const dialog=document.getElementById('project-dialog'),detail=document.getElementById('project-detail');
+function showProject(key){let d=details[key];if(!d)return;detail.replaceChildren();const h=document.createElement('h2');h.textContent=d.name;detail.append(h);const subtitle=document.createElement('p');subtitle.textContent=d.subtitle;subtitle.className='accent';detail.append(subtitle);const p=document.createElement('p');p.textContent=d.description;detail.append(p);const heading=document.createElement('h3');heading.textContent='Funcionalidades';detail.append(heading);let list=document.createElement('ul');d.features.forEach(f=>{const li=document.createElement('li');li.textContent=f;list.append(li)});detail.append(list);let tags=document.createElement('div');tags.className='tags';d.stack.forEach(s=>{let span=document.createElement('span');span.textContent=s;tags.append(span)});detail.append(tags);d.links.forEach(([name,url])=>{let a=document.createElement('a');a.className='button primary';a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener';detail.append(a)});dialog.showModal()}
+document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>showProject(b.dataset.detail)));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).close()));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+let menu=document.getElementById('navigation'),toggle=document.getElementById('menu-toggle');toggle.addEventListener('click',()=>{let state=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',state);toggle.setAttribute('aria-label',state?'Fechar menu':'Abrir menu');toggle.textContent=state?'×':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.textContent='☰'}));
+const filters=document.querySelectorAll('[data-filter]');function applyFilter(filter){filters.forEach(b=>{let active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});document.querySelectorAll('.project[data-category]').forEach(p=>p.hidden=filter!=='all'&&filter!==p.dataset.category)}filters.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
+const links=document.querySelectorAll('.nav-link'),sections=[...document.querySelectorAll('main section[id]')].filter(s=>['inicio','projetos','lab','sobre','contato'].includes(s.id));function navActive(){let current=sections[0].id;for(const s of sections){if(s.getBoundingClientRect().top<=150)current=s.id}links.forEach(a=>{let active=a.getAttribute('href')==='#'+current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',navActive,{passive:true});navActive();
+const output=document.getElementById('terminal-output'),termInput=document.getElementById('terminal-input');
+const commands={help:'help       — listar comandos\nwhoami     — sobre Marcelo\nprojects   — listar projetos\nstack      — tecnologias\ncontact    — canais de contato\nlab        — abrir explorador de arquitetura\nopen [projeto] — abrir projeto (ex: open tion)\nclear      — limpar terminal',whoami:'Marcelo Araújo\nDesenvolvedor Full Stack\nTécnico em Desenvolvimento de Sistemas — SENAI\nSalvador, Bahia',projects:'TiON           Helpdesk e gestão de ativos\nBookletter     Biblioteca e diário de leitura\nViamix Flow    Gestão de filas\nDunamis Team   Site institucional',stack:'Frontend:  React, HTML, CSS, JavaScript\nBackend:   Node.js, Python, FastAPI, PHP\nDados:     MySQL, SQLite\nDev tools: Git, GitHub, Vite',contact:'E-mail: marceloaaraujosantos@gmail.com\nGitHub: github.com/mascellow\nLinkedIn: disponível na seção Contato.'};
+function run(cmd){cmd=cmd.trim().toLowerCase();if(!cmd)return;if(cmd==='clear'){output.replaceChildren();return}const line=document.createElement('p'),prompt=document.createElement('span');prompt.className='prompt';prompt.textContent='$ ';line.append(prompt,document.createTextNode(cmd));const result=document.createElement('p');result.className='terminal-result';if(cmd==='lab'){result.textContent='Abrindo o Dev Lab…';goToSection('lab')}else if(cmd.startsWith('open ')){const key=cmd.slice(5).trim();if(details[key]){result.textContent='Abrindo '+details[key].name+'…';showProject(key)}else result.textContent='Projeto não encontrado. Use projects.'}else result.textContent=commands[cmd]||'Comando não encontrado. Digite help.';output.append(line,result);output.scrollTop=output.scrollHeight}
+document.getElementById('terminal-form').addEventListener('submit',e=>{e.preventDefault();run(termInput.value);termInput.value=''});document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.command)));document.getElementById('clear-terminal').addEventListener('click',()=>run('clear'));
+const palette=document.getElementById('command-dialog'),search=document.getElementById('command-search'),commandList=document.getElementById('command-list');
+const options=[{label:'Início',hint:'Navegar',id:'inicio'},{label:'Projetos',hint:'Navegar',id:'projetos'},{label:'Dev Lab — arquitetura dos projetos',hint:'Navegar',id:'lab'},{label:'Sobre mim e tecnologias',hint:'Navegar',id:'sobre'},{label:'Terminal interativo',hint:'Navegar',id:'terminal'},{label:'Contato',hint:'Navegar',id:'contato'},{label:'TiON',hint:'Projeto',project:'tion'},{label:'Bookletter',hint:'Projeto',project:'bookletter'},{label:'Viamix Flow',hint:'Projeto',project:'viamix'},{label:'Dunamis Team',hint:'Projeto',project:'dunamis'}];
+function execute(option){palette.close();if(option.project){applyFilter('all');showProject(option.project)}else{document.getElementById(option.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+option.id)}}
+function renderCommands(){let q=search.value.toLocaleLowerCase();commandList.replaceChildren();const matches=options.filter(o=>o.label.toLocaleLowerCase().includes(q));matches.forEach(o=>{let b=document.createElement('button');b.className='command-option';let a=document.createElement('span');a.textContent=o.label;let h=document.createElement('small');h.textContent=o.hint;b.append(a,h);b.addEventListener('click',()=>execute(o));commandList.append(b)});if(!matches.length){let p=document.createElement('p');p.textContent='Nenhum resultado.';commandList.append(p)}}
+function openPalette(){if(dialog.open)dialog.close();if(!palette.open){search.value='';renderCommands();palette.showModal();search.focus()}}document.getElementById('open-command').addEventListener('click',openPalette);document.getElementById('footer-command').addEventListener('click',openPalette);search.addEventListener('input',renderCommands);search.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=commandList.querySelector('button');if(b)b.click()}else if(e.key==='ArrowDown'){e.preventDefault();commandList.querySelector('button')?.focus()}});commandList.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();e.target.nextElementSibling?.focus()}if(e.key==='ArrowUp'){e.preventDefault();if(e.target.previousElementSibling)e.target.previousElementSibling.focus();else search.focus()}});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette.open?palette.close():openPalette()}});
 
-const menuLinks = document.querySelectorAll('.menu-list a');
-const menuCheckbox = document.querySelector('.menu-faketrigger');
-
-
-menuLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        if (menuCheckbox) {
-            menuCheckbox.checked = false;
-        }
-    });
-});
-
-function digitarTexto(elemento, velocidade) {
-    return new Promise((resolve) => {
-        const texto = elemento.innerHTML.trim(); 
-        elemento.innerHTML = ''; 
-        elemento.style.visibility = 'visible'; 
-
-        let i = 0;
-        const intervalo = setInterval(() => {
-            elemento.innerHTML += texto.charAt(i);
-            i++;
-
-            if (i > texto.length - 1) {
-                clearInterval(intervalo);
-                resolve(); 
-            }
-        }, velocidade);
-    });
-}
-
-async function iniciarDigitacao() {
-    const el1 = document.querySelector('.digitando-1'); // Olá, sou o
-    const el2 = document.querySelector('.digitando-2'); // Marcelo Araújo
-    const el3 = document.querySelector('.digitando-3'); // Descrição
-
-    if (el1 && el2 && el3) {
-        await digitarTexto(el1, 85);  
-        await digitarTexto(el2, 85);  
-        await digitarTexto(el3, 85);  
-    }
-}
-
-// Inicia a animação assim que o site carregar
-document.addEventListener('DOMContentLoaded', iniciarDigitacao);
+/* Dev Lab: simplified architecture based on project technologies and repository structure. */
+const architecture={
+ tion:{name:'TiON',title:'Fluxo de um chamado',subtitle:'Interface, regras de negócio e banco de dados conectados.',nodes:[
+ {tech:'React',role:'Experiência do usuário',title:'Interface · React',description:'Telas de abertura, acompanhamento e gerenciamento de chamados, com navegação por perfil de usuário.',tags:['React','React Router','Axios'],codeLabel:'Estrutura do projeto',code:'meu-frontend/\n  src/\n    components/\n    contexts/\n    App.js'},
+ {tech:'Node.js',role:'Regras e APIs',title:'Backend · Express',description:'A API organiza as operações de chamados, equipamentos e usuários. As rotas encaminham as solicitações para seus respectivos controllers.',tags:['Node.js','Express','REST API'],codeLabel:'Estrutura do projeto',code:'backend/src/\n  routes/\n  controllers/\n  middlewares/\n  server.js'},
+ {tech:'MySQL',role:'Persistência',title:'Dados · MySQL',description:'Armazena informações de chamados, equipamentos, localizações e usuários utilizadas pelo sistema.',tags:['MySQL','mysql2'],codeLabel:'Arquivo de configuração',code:'backend/src/\n  config/\n    database.js'}]},
+ bookletter:{name:'Bookletter',title:'Fluxo de uma leitura',subtitle:'Da biblioteca pessoal à API e à base de dados.',nodes:[
+ {tech:'React',role:'Biblioteca digital',title:'Interface · React + Vite',description:'Experiência de navegação da biblioteca com livros, leituras, avaliações e listas. A interface conversa com a aplicação backend.',tags:['React','Vite','JavaScript'],codeLabel:'Estrutura do projeto',code:'frontend/\n  src/\n    App.jsx\n  vite.config.js\n  package.json'},
+ {tech:'FastAPI',role:'Serviços e validação',title:'Backend · Python + FastAPI',description:'A API centraliza as operações de biblioteca e leitura e utiliza schemas para estruturar as informações da aplicação.',tags:['Python','FastAPI','Pydantic'],codeLabel:'Estrutura do projeto',code:'backend/app/\n  main.py\n  schemas/\n    book.py\n    reading.py\n    library.py'},
+ {tech:'SQLite',role:'Persistência',title:'Dados · SQLite',description:'Banco utilizado para manter os registros literários. SQLAlchemy é usado como ORM e Alembic para migrações.',tags:['SQLite','SQLAlchemy','Alembic'],codeLabel:'Camada de dados',code:'SQLite\n  SQLAlchemy (ORM)\n  Alembic (migrações)\n  livros e leituras'}]},
+ viamix:{name:'Viamix Flow',title:'Fluxo de um atendimento',subtitle:'Do registro na fila ao acompanhamento operacional.',nodes:[
+ {tech:'Web',role:'Painel operacional',title:'Interface · Aplicação web',description:'Organiza as filas de retirada e descarga de mercadorias, permitindo registrar e acompanhar atendimentos.',tags:['HTML','CSS','JavaScript'],codeLabel:'Fluxo simplificado',code:'Receber atendimento\n  Registrar informações\n  Definir posição\n  Acompanhar situação'},
+ {tech:'FastAPI',role:'Regras e APIs',title:'Backend · Python + FastAPI',description:'Centraliza as operações de registro e atualização das filas, separando a interface da lógica de atendimento.',tags:['Python','FastAPI'],codeLabel:'Fluxo simplificado',code:'Receber solicitação\n  Validar informações\n  Atualizar fila\n  Retornar atendimento'},
+ {tech:'SQLite',role:'Persistência',title:'Dados · SQLite',description:'A aplicação utiliza SQLite para guardar registros das filas e seus atendimentos.',tags:['SQLite'],codeLabel:'Fluxo simplificado',code:'SQLite\n  Registros de atendimento\n  Posição na fila\n  Estado do atendimento'}]}
+};
+let labProject='tion',labLayer=0;
+const labSelectors=document.querySelectorAll('[data-lab-project]'),labNodes=document.querySelectorAll('[data-lab-node]');
+function chooseLab(project,layer=0){if(!architecture[project])return;labProject=project;labLayer=layer;const model=architecture[project],node=model.nodes[layer];document.getElementById('lab-project-name').textContent=model.name;document.getElementById('lab-title').textContent=model.title;document.getElementById('lab-subtitle').textContent=model.subtitle;labSelectors.forEach(b=>{const on=b.dataset.labProject===project;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});model.nodes.forEach((n,i)=>{document.getElementById('lab-node-'+i).textContent=n.tech;document.getElementById('lab-node-role-'+i).textContent=n.role});labNodes.forEach(b=>{const on=Number(b.dataset.labNode)===layer;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});document.getElementById('lab-layer-title').textContent=node.title;document.getElementById('lab-layer-text').textContent=node.description;document.getElementById('lab-code-label').textContent=node.codeLabel;document.getElementById('lab-code').textContent=node.code;const tags=document.getElementById('lab-layer-tags');tags.replaceChildren();node.tags.forEach(tag=>{const el=document.createElement('span');el.textContent=tag;tags.append(el)})}
+labSelectors.forEach(b=>b.addEventListener('click',()=>chooseLab(b.dataset.labProject,0)));
+labNodes.forEach(b=>b.addEventListener('click',()=>chooseLab(labProject,Number(b.dataset.labNode))));
+document.getElementById('lab-details').addEventListener('click',()=>showProject(labProject));
+function goToSection(id){document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+id)}
+chooseLab('tion');
+const themeToggle=document.getElementById('theme-toggle');
+function updateTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');document.querySelector('meta[name="theme-color"]').setAttribute('content',dark?'#171320':'#fbf9ff');try{localStorage.setItem('marcelo-theme',dark?'dark':'light')}catch{} }
+updateTheme(document.documentElement.dataset.theme==='dark');themeToggle.addEventListener('click',()=>updateTheme(document.documentElement.dataset.theme!=='dark'));
