@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#fbf9ff">
 <meta name="description" content="Marcelo Araújo — desenvolvedor Full Stack. Aplicações web, APIs e sistemas de gestão.">
 <title>Marcelo Araújo — Desenvolvedor Full Stack</title>
+<script>try{if(localStorage.getItem("marcelo-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/script.js" defer></script>
 </head>
@@ -14,8 +15,8 @@
 <header class="topbar">
  <div class="nav-shell">
   <a class="brand" href="#inicio" aria-label="Marcelo, início"><span class="brand-icon"><b>M</b><span>.</span></span><span>marcelo<span class="accent">.dev</span></span></a>
-  <nav id="navigation" aria-label="Menu principal"><a href="#inicio" class="nav-link active">Início</a><a href="#projetos" class="nav-link">Projetos</a><a href="#sobre" class="nav-link">Sobre mim</a><a href="#contato" class="nav-link">Contato</a></nav>
-  <div class="nav-actions"><button class="command-button" id="open-command" aria-label="Abrir menu de comandos"><span class="search-mark">⌕</span><span class="command-label">Comandos</span><kbd>Ctrl K</kbd></button><button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation">☰</button></div>
+  <nav id="navigation" aria-label="Menu principal"><a href="#inicio" class="nav-link active">Início</a><a href="#projetos" class="nav-link">Projetos</a><a href="#lab" class="nav-link">Dev Lab</a><a href="#sobre" class="nav-link">Sobre mim</a><a href="#contato" class="nav-link">Contato</a></nav>
+  <div class="nav-actions"><button class="command-button" id="open-command" aria-label="Abrir menu de comandos"><span class="search-mark">⌕</span><span class="command-label">Comandos</span><kbd>Ctrl K</kbd></button><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">◐</span></button><button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation">☰</button></div>
  </div>
 </header>
 <main id="main">
@@ -34,7 +35,7 @@
     <div class="portrait-panel"><img src="images/perfilPhoto.png" alt="Retrato de Marcelo Araújo" width="500" height="500"><div class="portrait-grid"></div><div class="portrait-caption"><span class="mono">const developer =</span><strong>"Marcelo Araújo"<span class="accent">;</span></strong><span>FULL STACK DEVELOPER</span></div></div>
     <div class="code-status"><span>Perfil profissional</span><span>UTF-8</span><span>profile.ts</span></div>
    </div>
-   <div class="hero-footer"><div class="tech-strip"><span class="mono muted">STACK PRINCIPAL</span><span>React</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>MySQL</span></div><a class="scroll-link" href="#projetos"><span>Conheça meu trabalho</span></a></div>
+   <div class="hero-footer"><div class="tech-strip"><span class="mono muted">STACK PRINCIPAL</span><span>React</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>MySQL</span></div><a class="terminal-shortcut" href="#terminal"><span class="shortcut-icon" aria-hidden="true">&gt;_</span><span><b>Abrir terminal</b><small>Experimente os comandos</small></span></a></div>
  </section>
  <section id="projetos" class="section shell">
    <div class="section-head"><div><span class="section-label mono"><span class="accent">~/</span> projetos</span><h2>O que já construí<span class="accent">.</span></h2><p>Soluções que conectam código, experiência e necessidades reais.</p></div><div class="filters" role="group" aria-label="Filtrar projetos"><button data-filter="all" class="filter active" aria-pressed="true">Todos</button><button data-filter="system" class="filter" aria-pressed="false">Sistemas</button><button data-filter="web" class="filter" aria-pressed="false">Web</button></div></div>
@@ -57,6 +58,42 @@
     </article>
    </div>
  </section>
+ <section class="section shell lab-section" id="lab">
+ <div class="section-head lab-section-head"><div><span class="section-label mono"><span class="accent">~/</span> dev-lab</span><h2>Por dentro do código<span class="accent">.</span></h2><p>Explore a arquitetura dos meus sistemas, da interação com o usuário ao armazenamento dos dados.</p></div><a href="#terminal" class="devlab-shortcut mono"><span aria-hidden="true">&gt;_</span> Explorar pelo terminal</a></div>
+ <div class="lab-workspace">
+  <aside class="lab-sidebar" aria-label="Projetos no laboratório">
+   <div class="lab-sidebar-head"><span class="lab-folder">⌘</span><div><strong>Dev Lab</strong><small>Selecione um projeto</small></div></div>
+   <div class="lab-projects" role="group" aria-label="Selecionar projeto">
+    <button class="lab-project active" data-lab-project="tion" aria-pressed="true"><span class="lab-project-letter t">T</span><span><b>TiON</b><small>Helpdesk</small></span><span class="lab-selected" aria-hidden="true">●</span></button>
+    <button class="lab-project" data-lab-project="bookletter" aria-pressed="false"><span class="lab-project-letter b">B</span><span><b>Bookletter</b><small>Biblioteca digital</small></span><span class="lab-selected" aria-hidden="true">●</span></button>
+    <button class="lab-project" data-lab-project="viamix" aria-pressed="false"><span class="lab-project-letter v">V</span><span><b>Viamix Flow</b><small>Gestão de filas</small></span><span class="lab-selected" aria-hidden="true">●</span></button>
+   </div>
+   <div class="lab-note"><span class="mono">WORKSPACE</span><p>Um mapa técnico simplificado dos sistemas apresentados no portfólio.</p></div>
+  </aside>
+  <div class="lab-main">
+   <div class="lab-toolbar"><div><span id="lab-project-name" class="lab-project-name">TiON</span><span class="lab-divider"> / </span><span class="lab-file">architecture</span></div><span class="lab-toolbar-tag">Arquitetura interativa</span></div>
+   <div class="lab-canvas">
+    <div class="lab-canvas-header"><div><h3 id="lab-title">Fluxo de um chamado</h3><p id="lab-subtitle">Interface, regras de negócio e banco de dados conectados.</p></div><span class="lab-caption mono">Visão simplificada</span></div>
+    <div class="lab-flow" role="group" aria-label="Camadas da arquitetura">
+      <button class="lab-node active" data-lab-node="0" aria-pressed="true"><span class="node-icon" aria-hidden="true">▣</span><small>Interface</small><strong id="lab-node-0">React</strong><span id="lab-node-role-0" class="node-role">Experiência do usuário</span></button>
+      <div class="lab-wire" aria-hidden="true"><span></span><i></i></div>
+      <button class="lab-node" data-lab-node="1" aria-pressed="false"><span class="node-icon" aria-hidden="true">&lt;/&gt;</span><small>Backend</small><strong id="lab-node-1">Node.js</strong><span id="lab-node-role-1" class="node-role">Regras e APIs</span></button>
+      <div class="lab-wire" aria-hidden="true"><span></span><i></i></div>
+      <button class="lab-node" data-lab-node="2" aria-pressed="false"><span class="node-icon database-icon" aria-hidden="true"></span><small>Dados</small><strong id="lab-node-2">MySQL</strong><span id="lab-node-role-2" class="node-role">Persistência</span></button>
+    </div>
+    <div class="lab-inspector" id="lab-inspector" aria-live="polite">
+     <div class="inspector-content"><span class="inspector-label mono">CAMADA SELECIONADA</span><h4 id="lab-layer-title">Interface · React</h4><p id="lab-layer-text">Telas de abertura, acompanhamento e gerenciamento de chamados, com navegação por perfil de usuário.</p><div id="lab-layer-tags" class="tags"><span>React</span><span>React Router</span><span>Axios</span></div></div>
+     <div class="inspector-code"><div class="inspector-code-label"><span class="window-dots"><span></span><span></span><span></span></span><span id="lab-code-label">Estrutura do projeto</span></div><pre id="lab-code">meu-frontend/
+  src/
+    components/
+    contexts/
+    App.js</pre></div>
+    </div>
+    <div class="lab-bottom"><span class="muted mono">Explore as camadas para entender o papel de cada tecnologia.</span><button class="text-button" id="lab-details">Ver detalhes do projeto</button></div>
+   </div>
+  </div>
+ </div>
+ </section>
  <section id="sobre" class="section shell about-section">
   <div class="section-head"><div><span class="section-label mono"><span class="accent">~/</span> sobre</span><h2>Mais que escrever código<span class="accent">.</span></h2></div></div>
   <div class="about-grid"><div class="about-text"><p class="lead">Sou Marcelo Araújo, desenvolvedor Full Stack formado em Desenvolvimento de Sistemas pelo SENAI.</p><p>Gosto de entender como as coisas funcionam e transformar necessidades em sistemas úteis. Minha experiência inclui desenvolvimento de sites, APIs, sistemas de gestão e aplicações web.</p><p>Trabalho pensando na experiência de quem vai usar o software, na organização do código e na evolução do projeto.</p><div class="education"><span class="education-icon">↳</span><div><strong>Técnico em Desenvolvimento de Sistemas</strong><span>SENAI · formação concluída em 2025</span></div></div></div>
@@ -64,8 +101,8 @@
   </div>
  </section>
  <section class="section shell terminal-section" id="terminal">
-  <div class="terminal-intro"><span class="section-label mono"><span class="accent">~/</span> terminal</span><h2>Experimente o meu portfólio.</h2><p>Explore meu perfil como quem navega por um projeto. Digite um comando ou selecione uma das opções.</p><div class="command-chips"><button data-command="help">help</button><button data-command="whoami">whoami</button><button data-command="projects">projects</button><button data-command="stack">stack</button><button data-command="contact">contact</button></div></div>
-  <div class="terminal"><div class="window-title"><div class="window-dots"><span></span><span></span><span></span></div><span>marcelo@portfolio:~</span><button id="clear-terminal" aria-label="Limpar terminal">Limpar</button></div><div class="terminal-body" id="terminal-output" role="log" aria-live="polite"><p><span class="prompt">$</span> welcome</p><p class="terminal-result">Bem-vindo ao meu workspace.<br>Digite <span class="accent">help</span> para ver os comandos disponíveis.</p></div><form id="terminal-form" class="terminal-form"><label for="terminal-input">marcelo@dev <span>~ $</span></label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="digite um comando..." aria-label="Comando do terminal"><button type="submit" aria-label="Executar comando">↵</button></form></div>
+  <div class="terminal-intro"><span class="section-label mono"><span class="accent">~/</span> terminal</span><h2>Experimente o meu portfólio.</h2><p>Explore meu perfil como quem navega por um projeto. Digite um comando ou selecione uma das opções.</p><div class="command-chips"><button data-command="help">help</button><button data-command="whoami">whoami</button><button data-command="projects">projects</button><button data-command="stack">stack</button><button data-command="contact">contact</button><button data-command="lab">lab</button><button data-command="open tion">open tion</button></div></div>
+  <div class="terminal"><div class="window-title"><div class="window-dots"><span></span><span></span><span></span></div><span>marcelo@portfolio:~</span><button id="clear-terminal" aria-label="Limpar terminal">Limpar</button></div><div class="terminal-body" id="terminal-output" role="log" aria-live="polite"><p><span class="prompt">$</span> welcome</p><p class="terminal-result">Bem-vindo ao meu workspace.<br>Digite <span class="accent">help</span> para ver os comandos disponíveis.<br><span class="terminal-tip">Dica: use <b>open tion</b> para abrir um projeto.</span></p></div><form id="terminal-form" class="terminal-form"><label for="terminal-input">marcelo@dev <span>~ $</span></label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="digite um comando..." aria-label="Comando do terminal"><button type="submit" aria-label="Executar comando">↵</button></form></div>
  </section>
  <section id="contato" class="contact shell"><div class="contact-main"><span class="section-label mono"><span class="accent">~/</span> contato</span><h2>Vamos construir<br>algo <em>juntos?</em></h2><p>Disponível para oportunidades em desenvolvimento e novos projetos.</p><div class="hero-buttons"><a href="mailto:marceloaaraujosantos@gmail.com" class="button primary">Enviar e-mail</a><a href="https://wa.me/5571986059930" target="_blank" rel="noopener" class="button secondary">WhatsApp</a></div></div><div class="contact-links"><a href="https://github.com/mascellow" target="_blank" rel="noopener"><span><b>GitHub</b><small>@mascellow</small></span></a><a href="https://www.linkedin.com/in/marcelo-ara%C3%BAjo-262745386" target="_blank" rel="noopener"><span><b>LinkedIn</b><small>Marcelo Araújo</small></span></a><a href="assets/Curriculo%20-%20Marcelo.pdf" target="_blank" rel="noopener"><span><b>Currículo</b><small>PDF</small></span></a></div></section>
 </main>
