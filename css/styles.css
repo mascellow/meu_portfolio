@@ -224,3 +224,17 @@ kbd{color:#76688a;border-color:#ddd3ed;background:#f7f3fd}
 [data-theme="dark"] .inspector-code{background:#1a1226}
 [data-theme="dark"] .inspector-code-label{background:#2b1c3a}
 @media(max-width:720px){[data-theme="dark"] .topbar nav{background:#21192b}}
+
+
+/* Project screenshots: contained product previews with original application colors. */
+.project-image.showcase-image{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:38px 10px 24px;box-sizing:border-box}
+.showcase-image.showcase-book{background:radial-gradient(ellipse at 50% 40%,#244039,#0d1615 80%)}
+.showcase-image.showcase-flow{background:radial-gradient(ellipse at 50% 45%,#f2f6ed,#cbdcd1 100%)}
+.showcase-image .showcase-stage{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.showcase-image .showcase-stage img{position:static;display:block;width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:7px;box-shadow:0 8px 20px #07150b26;transition:transform .35s ease}
+.showcase-book .showcase-stage img{box-shadow:0 8px 24px #0006}
+.project:hover .showcase-stage img{transform:scale(1.015)}
+.showcase-caption{position:absolute;bottom:6px;right:11px;font-size:10px;font-family:var(--mono);color:#e1eee7;line-height:1.35}
+.showcase-flow .showcase-caption{color:#284f3b}
+@media(max-width:720px){.project-image.showcase-image{padding:36px 7px 20px}.showcase-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.showcase-image .showcase-stage img{transition:none}.project:hover .showcase-stage img{transform:none}}
